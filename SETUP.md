@@ -12,6 +12,13 @@ Names of buttons can change a little over time.
 
 The wiki now works for readers. Cloudflare made the database for you.
 
+**If the build fails and the log mentions D1, a database or permissions:** Cloudflare's build key wasn't allowed to make the database. Make it yourself:
+
+1. In Cloudflare, open **Storage & Databases**, then **D1**, and create a database named `fix-it-up-wiki`.
+2. Copy its **Database ID**. It isn't a secret.
+3. In `wrangler.jsonc`, add it after the name: `"database_name": "fix-it-up-wiki", "database_id": "PASTE-IT-HERE"`.
+4. Save the change to `main`. Cloudflare builds again by itself.
+
 ## 2. Register it with Roblox
 
 1. Open https://create.roblox.com/dashboard/credentials?activeTab=OAuthTab and create an app.
