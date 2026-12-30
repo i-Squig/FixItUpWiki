@@ -38,43 +38,43 @@ status: `junkyard | auction | gold | spin | event | staff | offsale | unknown`.
 
 ### Task 1: Importer and seed
 **Files:** `tools/import.py`, `public/seed/{car,page,update,code,rim,part,map}.json`, `public/img/**`, `test/seed.test.js`
-- [ ] Test: 218 cars with unique slugs, each image file exists; 102 values, 85 tunes, fits total matches source count
+- [x] Test: 218 cars with unique slugs, each image file exists; 102 values, 85 tunes, fits total matches source count
       minus reported unmatched; no `[[`, `{{`, `'''` left in any text; `Hennor Peçonha F5` slug is `hennor-peconha-f5`.
-- [ ] Importer writes seed + `public/seed/credits.json` (picture -> uploader) and prints anything it could not match.
+- [x] Importer writes seed + `public/seed/credits.json` (picture -> uploader) and prints anything it could not match.
 
 ### Task 2: Shared logic
 **Files:** `public/js/calc.js`, `src/md.js`, `src/html.js`, `test/logic.test.js`
 **Produces:** `flip({buy,parts,multiplier,sell}) -> {cost,sale,profit}|null`, `rimPrice(factor,diameter,width) -> number|null`,
 `money(n)`, `parseMoney(s)`, `oddsText`, `md(src) -> safe html`, `esc(s)`, `slugify(s)`.
-- [ ] Tests: `flip({buy:10000,parts:2000,multiplier:1.5}).profit === 3000`; blank or negative input -> null;
+- [x] Tests: `flip({buy:10000,parts:2000,multiplier:1.5}).profit === 3000`; blank or negative input -> null;
       `rimPrice(0.075,18,260) === 351`; `md('<script>')` and `[x](javascript:..)` come out inert.
 
 ### Task 3: Store
 **Files:** `src/store.js`, `test/store.test.js`
 **Produces:** `ready(env)`, `get(env,kind,slug)`, `list(env,kind)`, `save(env,{kind,slug,title,data,baseRev,user,note}) -> {ok}|{conflict}`,
 `history`, `restore`, `remove`, `search`.
-- [ ] Tests: seed loads once; save bumps rev and records author; stale `baseRev` -> conflict and no change; restore brings
+- [x] Tests: seed loads once; save bumps rev and records author; stale `baseRev` -> conflict and no change; restore brings
       old data back as a new revision; removed entry can be restored.
 
 ### Task 4: Roblox sign-in
 **Files:** `src/auth.js`, `test/auth.test.js` (local stand-in for Roblox)
 **Produces:** `start`, `callback`, `logout`, `currentUser(req,env)`, `canEdit(user)`.
-- [ ] Tests: full login sets HttpOnly cookie and role; wrong state, cancelled consent, bad nonce -> not signed in; OWNER_ID is
+- [x] Tests: full login sets HttpOnly cookie and role; wrong state, cancelled consent, bad nonce -> not signed in; OWNER_ID is
       owner; demoted editor refused on next save; cross-site POST refused; stored rows contain no Roblox token.
 
 ### Task 5: Public pages
 **Files:** `src/index.js`, `src/views/*.js`, `test/pages.test.js`
 Routes: `/ /cars /cars/:slug /flip /rims /repair /guides /guides/:slug /map /map/:slug /codes /updates /search /changes /credits /login`.
-- [ ] Tests: every route 200, every car page 200, unknown 404, hostile title escaped, old data labelled.
+- [x] Tests: every route 200, every car page 200, unknown 404, hostile title escaped, old data labelled.
 
 ### Task 6: Editing
 **Files:** `src/views/edit.js`, `public/js/edit.js`, `public/js/mapedit.js`
 Routes: `/edit/:kind/:slug /new/:kind /history/:kind/:slug /editors /upload`.
-- [ ] Tests: reader gets 403; editor saves a price and it shows on car page and table; undo; owner promotes/demotes;
+- [x] Tests: reader gets 403; editor saves a price and it shows on car page and table; undo; owner promotes/demotes;
       upload rejects non-images and files over 1.5 MB; conflict page keeps the typed text.
 
 ### Task 7: Look and browser check
-- [ ] Playwright at 1280 and 375 wide: no sideways scroll, no console errors, filter/sort/calculators/map/edit work.
+- [x] Playwright at 1280 and 375 wide: no sideways scroll, no console errors, filter/sort/calculators/map/edit work.
 
 ### Task 8: Setup guide and delivery
-- [ ] `SETUP.md` in plain words: Cloudflare, Roblox registration, secrets, first owner sign-in, adding editors, review video.
+- [x] `SETUP.md` in plain words: Cloudflare, Roblox registration, secrets, first owner sign-in, adding editors, review video.
