@@ -3,6 +3,9 @@
   "name": "fix-it-up-wiki",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  // Keeps the free workers.dev address on after every update.
+  "workers_dev": true,
+  "preview_urls": false,
   // Files in public/ are served as they are. Everything else goes to the Worker.
   "assets": { "directory": "public", "binding": "ASSETS" },
   // Cloudflare creates this database on the first deploy.
