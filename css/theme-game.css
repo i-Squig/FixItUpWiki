@@ -1,0 +1,29 @@
+/* Looks like the game's own menus. Loads after site.css, which is the blue look by itself. */
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(/FixItUpWiki/fonts/oswald-latin-ext-500-normal.woff2);unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(/FixItUpWiki/fonts/oswald-latin-500-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(/FixItUpWiki/fonts/oswald-latin-ext-600-normal.woff2);unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(/FixItUpWiki/fonts/oswald-latin-600-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--main:#4d323f;--deep:#63404f;--bright:#f7e520;--pink:#ff6b9f;--bg:#242227;--tint:#2c282d;--row:#32292f;--ink:#f6f2f4;--dim:#b9abb2;--line:#51424a;--edge:#6d3a53;--link:#ff8db5;--field:#1b191e;--tag:#f7e520;--floor:#393239;--tile:#443640;--head:Oswald,"Arial Narrow",sans-serif}
+*:not(.pin,.dot,.people img){border-radius:0!important}
+h1,h2,h3{font-weight:600;line-height:1.2}h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:clamp(22px,2.4vw,27px)}h3{font-size:20px}
+h2:not(.prose h2){display:flex;align-items:center;gap:20px;text-transform:uppercase}h2:not(.prose h2)::after{content:"";flex:1;height:2px;min-width:20px;background:var(--line)}
+button,.btn{background:var(--tag);color:#1a181c;font:500 16px/1.3 var(--head);text-transform:uppercase}button:hover,.btn:hover{background:#fff36b}
+.plainbtn,#menu{background:var(--main);color:var(--ink);border:1px solid var(--edge)}.plainbtn:hover,#menu:hover{background:var(--deep)}button.link,button.link:hover{background:none;color:inherit;font:inherit;text-transform:none}#cars th button{font:600 15px/1.3 Barlow,sans-serif;text-transform:none}#cars th button:hover{background:var(--main)}
+input:not([type=checkbox]),select,textarea{border:1px solid #8d7884}
+.top{background:linear-gradient(#382f36,#232126);border-top:4px solid #f7e520;border-bottom:1px solid var(--line);box-shadow:inset 0 2px #b8445e}.mark{font:600 25px/1.2 var(--head);text-transform:uppercase}.mark span{font-weight:600}.top input{background:var(--field);border-color:#8d7884}
+.top nav a{font:500 16px/1.4 var(--head)}.top nav a:hover{background:var(--main)}.top nav a[aria-current]{background:var(--main);box-shadow:inset 0 -3px var(--tag)}
+.bay{background:linear-gradient(#3d3038,#29262b)}.bay .in{align-items:stretch;padding-block:clamp(20px,3vw,36px)}.say{padding:0}.say h1{text-transform:none}
+/* The grid box the game shows an item in, with its corner marks. */
+.star{display:grid;align-items:end;padding:34px 30px 30px;border:1px solid var(--line);background:linear-gradient(#5c4d56 0 0) 0 0/100% 0,repeating-linear-gradient(90deg,#0000 0 51px,#5f4f59 51px 53px) 50% 0,repeating-linear-gradient(#0000 0 51px,#5f4f59 51px 53px) 0 50%,linear-gradient(#3d3139,#262328)}
+.star::before{bottom:20px;left:8%;right:8%}.star::after{--c:#a48e9a;content:"";position:absolute;inset:12px;background:linear-gradient(var(--c) 0 0) 0 0/20px 2px,linear-gradient(var(--c) 0 0) 0 0/2px 20px,linear-gradient(var(--c) 0 0) 100% 0/20px 2px,linear-gradient(var(--c) 0 0) 100% 0/2px 20px,linear-gradient(var(--c) 0 0) 0 100%/20px 2px,linear-gradient(var(--c) 0 0) 0 100%/2px 20px,linear-gradient(var(--c) 0 0) 100% 100%/20px 2px,linear-gradient(var(--c) 0 0) 100% 100%/2px 20px;background-repeat:no-repeat}
+.star img{max-height:320px}a.star{padding-top:64px}.plate{top:26px;right:26px;background:var(--field);color:#fff;border:1px solid var(--edge);font:500 18px/1.4 var(--head)}.plate b{font-weight:500;color:var(--pink)}
+.strip{border-block:1px solid var(--line)}.facts dt{color:var(--dim)}.facts dd{font:600 23px/1.3 var(--head)}
+.tag{background:var(--field)}.tag.hot,.new{background:var(--tag)}.old{background:#f7e52014;color:#f7e520;border:1px solid #f7e52080;font-weight:400}.notice{background:#f7e52014;color:var(--ink);border:1px solid #f7e52080}
+.cartile{background:var(--row);border:1px solid var(--line);padding:0 0 10px}.cartile b,.cartile span:last-child{padding-inline:12px}.cartile b{font:500 18px/1.35 var(--head)}.cartile:hover{background:var(--main);border-color:var(--edge)}
+/* Bars in blocks, like the storage meter. */
+.bars i,.slide u{background:repeating-linear-gradient(90deg,var(--tag) 0 18px,#0000 18px 22px)}.slide i{background:repeating-linear-gradient(90deg,#57434e 0 18px,#0000 18px 22px)}
+.codes code{color:var(--ink)}#cars tbody td{background:var(--row);border-bottom:6px solid var(--bg)}#cars tr:hover td{background:var(--main)}#cars b,.hits b{font:500 17px/1.35 var(--head)}#cars td[data-l="Trade value"],#cars td[data-l="Trade value"] b{color:var(--pink)}
+.tune,.picker details{background:var(--row);border:1px solid var(--line)}.tune .big,.picker summary b{font-weight:600}.tune .big{font-size:25px}.tune .big span{color:var(--pink);font-size:18px}.picker summary b{font-size:20px;line-height:1.3}.picker details[open]{background:var(--main);border-color:var(--edge)}
+.result{border:1px solid var(--edge)}.result .sum{font-weight:600;color:var(--tag)}.tabs a{border:1px solid var(--line);background:var(--row)}.tabs a[aria-current]{border-color:var(--edge);box-shadow:inset 0 -3px var(--tag)}
+.guides b,.update summary b{font-weight:500;font-size:19px}.update summary b{font-size:22px}#editor summary{font:600 21px/1.3 var(--head)}#editor details,#editor .sec{background:var(--tint);border:1px solid var(--line)}.item{background:var(--row)}
+@media(max-width:820px){.star img{max-height:220px}.home .plate{top:26px}#cars tbody tr{background:var(--row);padding:12px;margin-bottom:10px;border:1px solid var(--line)}#cars tbody td{background:none;border:0}#cars tr:hover td{background:none}}
