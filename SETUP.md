@@ -1,13 +1,13 @@
 # Putting the wiki online
 
-You need a GitHub repository with these files, a free Cloudflare account and an ID-verified Roblox account.
+You need this GitHub repository, a free Cloudflare account and an ID-verified Roblox account.
 Names of buttons can change a little over time.
 
 ## 1. Put it on Cloudflare
 
 1. Sign in at https://dash.cloudflare.com and open **Workers & Pages**.
 2. Choose **Create application**, then **GitHub**, and pick this repository.
-3. Leave the settings as they are. The name has to stay `fix-it-up-wiki`. Choose **Save and Deploy**.
+3. Set the project name to exactly `fix-it-up-wiki`, even if Cloudflare suggests something else. If it doesn't match, the build fails. Leave the other settings as they are and choose **Save and Deploy**.
 4. When it finishes, open the address it gives you. It ends in `workers.dev`. The first visit takes a few seconds, because the wiki loads all its cars.
 
 The wiki now works for readers. Cloudflare made the database for you.
