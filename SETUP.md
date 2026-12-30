@@ -52,6 +52,7 @@ On the same Roblox page, choose **Edit and Publish**, then send it for review. Y
 - **Undo:** every page has a **History** link. Editors can go back to any version, even after a page was deleted.
 - **"Before 5.0.0" labels:** they go away when you change that part, or tick **I checked this in the game today** and save.
 - **Backup:** in Cloudflare, D1 keeps restore points for the database. The files here only hold the starting content, not later edits.
+- **Colors:** the wiki has two looks. In `src/views/layout.js`, change `const THEME = 'game'` to `'blue'` for the petrol blue one, or back again.
 - **Your own address:** in the wiki's Cloudflare settings, add a custom domain. Then add its `/auth/callback` address to the Roblox app too.
 
 # For whoever works on the code

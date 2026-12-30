@@ -2,6 +2,8 @@ import { html, raw, niceDate, isOld } from '../html.js'
 import { canEdit } from '../auth.js'
 export const GAME = 'https://www.roblox.com/games/72712036210947'
 const NAV = [['/cars', 'Cars'], ['/repair', 'Repair'], ['/guides', 'Guides'], ['/map', 'Map'], ['/flip', 'Flip calculator'], ['/rims', 'Rim prices'], ['/codes', 'Codes'], ['/updates', 'Updates']]
+// The look. 'game' matches the game's own menus. 'blue' is the petrol blue look. Change this one word to switch.
+const THEME = 'game'
 export const json = (id, v) => raw(`<script type="application/json" id="${id}">${JSON.stringify(v).replace(/</g, '\\u003c')}</script>`)
 export const stamp = d => isOld(d) ? html`<span class="stamp old" title="Not checked since update 5.0.0">Before 5.0.0, ${niceDate(d)}</span>` : html`<span class="stamp">Updated ${niceDate(d)}</span>`
 export const editBar = (user, kind, slug) => html`<p class="editbar">${canEdit(user) && html`<a class="btn small" href="/edit/${kind}/${slug}">Edit</a>`}<a href="/history/${kind}/${slug}">History</a></p>`
@@ -10,7 +12,7 @@ export function layout({ title, body, user, path = '', q = '', scripts = [], des
   const page = html`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title ? title + ' | ' : ''}Fix It Up! wiki</title><meta name="description" content="${desc || 'Fan-made wiki for the Roblox game Fix It Up!: car prices, trade values, tunes, fitments, guides and maps.'}">
-${noindex && html`<meta name="robots" content="noindex">`}<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css">
+${noindex && html`<meta name="robots" content="noindex">`}<link rel="icon" href="${THEME === 'game' ? '/img/icon-game.svg' : '/img/icon.svg'}" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css">${THEME === 'game' && html`<link rel="stylesheet" href="/css/theme-game.css">`}
 ${['menu', ...scripts].map(s => html`<script type="module" src="/js/${s}.js"></script>`)}</head>
 <body><a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div class="in"><a class="mark" href="/">Fix It Up! <span>wiki</span></a>
